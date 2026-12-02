@@ -1,5 +1,17 @@
 # Changelog (since Milestone 1)
 
+## 2026-12-03
+- Final prompts in `prompts/final/` are now the Milestone 3 ones: P1 = v3 explainer, P2 = reviewer v2, exactly as in the two Gemini skills; `prompts/reviewer_prompt.md` matches the reviewer skill word for word.
+- V3R reviews for all 20 pilot cases in `outputs/reviews/v3/`; the M2 reviewer pilot moved to `outputs/reviews/v2/T01.md`.
+- V3 section of `evaluation/error_analysis.md`; stale Gem, draft and cross-model mentions updated in the README, prompts README, build guide, demo plan, design and synopsis source.
+
+## 2026-12-01
+- Reviewer loop-back dropped: the reviewer's verdict is shown with the answer and the explainer is not run again.
+
+## 2026-11-28 to 2026-12-01
+- v3 adopted (28 Nov) as the Gemini skill "matrabhāsha-v3" (Google turned Gems into skills); reviewer v2 as the skill "matrabhāsha-reviewer".
+- V3 runs on the 20 pilot cases and E01–E06 by all four members (`outputs/v3/`), with log rows.
+
 ## 2026-11-22
 - Milestone 2 report rebuilt in the official 7-section format: `docs/M2_PE-B65-11_Matrabhasha.pdf`.
 - Synopsis shortened to 2 pages: `docs/SyntaxAI_Synopsis.pdf`.

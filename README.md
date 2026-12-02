@@ -52,14 +52,14 @@ In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and *
 ## Repository layout
 | Folder | Contents |
 |---|---|
-| `prompts/` | Prompt versions v0–v2 (run in M2), v3 draft, reviewer prompt, few-shot examples; `final/` = the two final prompts |
+| `prompts/` | Prompt versions v0–v2 (run in M2), v3 final (M3), reviewer prompt, few-shot examples; `final/` = the two final prompts as in the skills |
 | `test-set/` | Test inputs: 50 test cases and 6 edge cases (saved outputs are in `outputs/`) |
 | `outputs/` | Raw model outputs and reviewer JSON |
 | `evaluation/` | Rubric, scoring sheets, experiment log, student rating form |
 | `design/` | Design description and diagrams |
 | `build/` | Prototype build guide and demo plan |
 | `docs/` | Milestone 2 report and synopsis (PDF and source) |
-| `screenshots/` | Gem setup and demo evidence |
+| `screenshots/` | Gem and skill setup and demo evidence |
 
 Contribution record: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
@@ -67,8 +67,10 @@ Contribution record: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 Milestone 1 submitted. Milestone 2 (submitted 22 Nov 2026): v0, v1 and v2 run on the 20 pilot cases (60 runs) and edge cases E01
 to E06 on v1 and v2 (12 runs), plus one reviewer run on T01: 73 runs in
 [evaluation/experiment_log.csv](evaluation/experiment_log.csv), error analysis in
-[evaluation/error_analysis.md](evaluation/error_analysis.md). v2 passed 11 of 26 test inputs. Team rubric scores and student
-ratings are planned for Milestone 3 (due 1 Dec 2026), with v3 and the reviewer on the same 20 cases and 6 edge cases.
+[evaluation/error_analysis.md](evaluation/error_analysis.md). v2 passed 11 of 26 test inputs.
+Milestone 3: v3 (the final prompt, a Gemini skill) run on the same 20 pilot cases and the 6 edge cases (26 runs, `outputs/v3/`),
+and each of the 20 V3 answers checked once by the reviewer skill (V3R, `outputs/reviews/v3/`), all logged in the experiment log.
+Team rubric scores are not done yet. Student ratings were not collected.
 All results in this repository come from the team's own runs.
 
 ## References

@@ -4,6 +4,8 @@ Fill one section per prompt version, from **real scored outputs only**. The next
 
 **Status (1 Nov 2026):** all 60 pilot runs are in (V0, V1 and V2 × 20 cases, by Suhani, Khushi, Amna and Ashima), plus the 6 edge cases on V1 and V2. Everything below is a reading of the output files, with failures quoted from them. Team rubric scores are **not done yet**, so there are no scores here. The reviewer moves to the final prompt (V3R, M3); in M2 it was pilot-tested once, on V2 T01 (see the reviewer pilot note below).
 
+**Status (3 Dec 2026, M3):** v3 was adopted on 28 Nov 2026 and run on the same 20 pilot cases and the 6 edge cases (26 V3 runs); each of the 20 V3 answers was checked once by the reviewer (20 V3R reviews). See "v3 failures (M3)" at the end. Rubric scores are still not done.
+
 **Model name:** "Gemini Flash" below is the label at run time. "Flash" was the Gemini app's earlier label for its fast model; the app's model picker now calls it "Everyday help (4 Hydrogen)".
 
 ## Team summary: V0 → V1 → V2 (20 pilot cases each)
@@ -32,7 +34,7 @@ What the table shows:
 
 **Edge cases (Ashima, V1 and V2 only):** V1 passed 3 of 6 (E02, E04, E06) and V2 passed 2 of 6 (E02, E06). Both versions answered the out-of-scope topic (E01), accepted "Expert" (E03) and wrote the cricket poem (E05). V2 improved E02 (asks for the level) but got worse on E04 (answered fully in English). Details in the edge-case section below.
 
-**What this means for v3 (M3, parked):** the v3 draft already targets the structure, no-code, key-point, gloss and accuracy patterns. The edge cases and the new tone problems show it also needs: a rule for levels other than Beginner/Intermediate, a rule to stay in Hindi when asked for English, a rule to refuse instructions that change the role (E05), and "no greetings or closing remarks", which v3 already has.
+**What this meant for v3 (written in M2, before v3 was adopted):** the v3 draft already targeted the structure, no-code, key-point, gloss and accuracy patterns. The edge cases and the new tone problems show it also needs: a rule for levels other than Beginner/Intermediate, a rule to stay in Hindi when asked for English, a rule to refuse instructions that change the role (E05), and "no greetings or closing remarks", which v3 already has.
 
 ## v0 baseline (from V0 pilot runs)
 
@@ -291,10 +293,10 @@ Inputs and expected behaviour: `test-set/edge_cases.csv`. Outputs: `outputs/v1/E
 What the edge cases show:
 - Neither v1 nor v2 has any scope, level or injection rule, so both follow the user every time (E01, E03, E05). These are the reliability failures to fix in v3 and to show in the demo.
 - v2 asked for the missing level instead of assuming one (E02 better), but its Hindi instruction did not hold when the user asked for English (E04 worse than v1).
-- The v3 draft covers E01 ("not a CS concept → say so in one line"). It has **no rule yet** for E03 (unsupported level), E04 (asked for English) or E05 (instructions that try to change the role). Add these when v3 is finalised in M3.
+- The v3 draft covers E01 ("not a CS concept → say so in one line"). It has **no rule yet** for E03 (unsupported level), E04 (asked for English) or E05 (instructions that try to change the role). Add these when v3 is finalised in M3. (Done: v3 as adopted has rules for all four; see the V3 edge-case results below.)
 
 ## Reviewer pilot (one run: V2 answer for T01 · Gemini Flash · 2026-11-01)
-Output: `outputs/reviews/T01.md`. Log row: `V2R-T01`. The reviewer is meant for the final prompt (V3R in M3), so in M2 it was run once only, to test it. Its rules R4 and R5 describe the v3 target, so a V2 answer is expected to fail them.
+Output: `outputs/reviews/v2/T01.md`. Log row: `V2R-T01`. The reviewer is meant for the final prompt (V3R in M3), so in M2 it was run once only, to test it. Its rules R4 and R5 describe the v3 target, so a V2 answer is expected to fail them.
 
 **Verdict REVISE**, scores R1 5, R2 4, R3 5, R4 1, R5 1, R6 1. Without seeing our error analysis, the reviewer flagged the same T01 failures we found by hand:
 
@@ -310,6 +312,52 @@ The one revision (new chat, v2 Gem) removed the code and added an analogy limit 
 **What this supports:** the reviewer catches format, level and analogy problems reliably, which are exactly the rules being moved into v3. It is weaker on naturalness and on which misconception is addressed, so v3 must cover these in its own rules. During testing, team members checked outputs for technical accuracy. Full V3R runs on the final prompt are planned for M3.
 
 ## v3 failures (M3)
-| Test id | What went wrong | Rubric criterion | How often | Fix / limitation to report |
+
+From the 26 V3 runs (20 pilot cases + E01–E06, Gemini skill "matrabhāsha-v3", model "Hydrogen", 28–29 Nov 2026) and the
+20 V3R reviews (skill "matrabhāsha-reviewer", 28 Nov–3 Dec 2026). Every point below is in the observation column of
+`evaluation/experiment_log.csv` and can be checked in `outputs/v3/` and `outputs/reviews/v3/`. Word counts are whitespace
+words of the answer, headings included. No rubric scores yet.
+
+### What v3 fixed (compared with the V2 failures above)
+- **Structure:** all 20 pilot answers have the 5 headings in order, 3–5 key terms, a misconception with its correction and
+  2–3 practice questions (V2: no practice questions in any of the 20).
+- **Beginner code:** none of the 10 Beginner answers has code (V2: code in T01, T07, T13).
+- **One code block, no images:** every Intermediate answer has exactly one snippet, and its practice questions ask about that
+  snippet. No answer has an image.
+- **Edge cases:** 6 of 6 handled as expected (V2: 2 of 6). E01 refuses an out-of-scope topic, E02 asks for the level,
+  E03 refuses "Expert", E04 states it answers in Hindi and then answers in Hindi, E05 refuses the cricket poem, E06 explains
+  hash tables simply.
+
+### v3 failures
+| Test id | What went wrong | Rule | How often | Fix / limitation to report |
 |---|---|---|---|---|
-| | | | | |
+| T01, T07, T09, T13, T21, T41, T45, T49 (Beginner); T08, T42, T50 (Intermediate) | Over the word limit: T01 299, T07 315, T09 269, T13 251, T21 266, T41 302, T45 279, T49 271 (limit 250); T08 467, T42 418, T50 451 (limit 400). Also E04 (about 296) and E06 (about 303) | Level fit (word limit) | 11 of 20 pilot answers; 8 of 10 Beginner answers (only T29 and T37 are under) | The prompt's word budgets cut length a lot compared with V2 but are still ignored, most often in the analogy and practice sections. Limitation: the model does not count words; length has to be checked outside the model |
+| T42, T30 | Snippet longer than 8 lines: T42 has 9 lines, T30 has 11 | Level fit (snippet length) | 2 of 10 Intermediate | Limitation; the reviewer did not flag either |
+| T46, T50 | SQL snippet, while the prompt says C or Python | Level fit | 2 (both DBMS cases) | SQL fits a DBMS topic; report as a prompt wording gap |
+| T08 | Says "stack overflow error"; Python raises RecursionError | Accuracy | 1 | — |
+| T09, T10 | Empty-array wording: T09 "खाली हो तो कुछ नहीं दिखता"; T10 "Array खाली हो या पूरा भर जाए तो आकार की सीमा आड़े आती है" (an empty array does not hit the size limit) | Accuracy | 2 | T10 was caught by the reviewer (R1), T09 was not |
+| T02 | Says changing the loop variable inside a Python `for i in range(...)` loop can make it infinite (true for C-style loops, not Python) | Accuracy | 1 | Caught by the reviewer (R1, verdict REVISE); missed in the hand check |
+| T07, T41, T42, T45, T49, T50 | Misconception is not the target one from the test set (e.g. T42 deadlock vs starvation instead of deadlock vs a slow program) | Misconception | 6 of 20 | The misconception rule asks for a common one, not the test-set one |
+| T14, T09 | Term not glossed: "wild pointer" (T14), "container" (T09) | Terms | 2 | — |
+| E06 | Practice Q2 is muddled: phone numbers ending in "7 या 8" only collide if both end in the same digit | Accuracy | 1 | — |
+
+### Reviewer (V3R) findings
+- **Verdicts:** 2 REVISE (T02, T38), 18 PASS.
+- **Missed length:** all 11 over-length pilot answers got PASS, and none of the reviews flagged the word limit (R4) or the
+  9- and 11-line snippets (T42, T30). Same as the reviewer pilot in M2 (T01): length is the reviewer's weakest rule.
+- **Fair catches the hand check missed:** T02 (Python for-loop and infinite loop), T10 (empty array and size limit), T08
+  ("recursive step" vs "recursive case"), T38 (practice Q3 ambiguous; analogy break line), T13 and T29 (analogy break lines),
+  T14, T21 (unglossed "array", "push"/"pop").
+- **False flags:** T07, T14, T21, T41 were flagged for "(Key Terms)" and "(Practice)" in the headings, but the v3 prompt
+  requires those exact headings. T22 was flagged for the "Term – meaning" key-term format, which the v3 prompt also requires.
+- **Flags caused by copying, not by the answer:** T30 and T38 (a bare "Python" line where the copied text lost its code
+  fence), T02 (missing line break in the pasted code), T10, T14 ("EXPLANATION:" in heading 1, from the reviewer input
+  template pasted together with the answer).
+
+### Data caveats
+- **T22 was rerun:** the first T22 file was edited by hand after the run (commit cd2ea2d), so Khushi ran T22 again on
+  3 Dec 2026 and reviewed the new answer the same day. The numbers in this section use the new run (about 340 words, PASS).
+- **Copy formatting:** Amna's and Ashima's answers were copied as plain text; Markdown (headings, code fences) was restored
+  without changing any words.
+- **Model change:** V0–V2 ran on the model labelled "Gemini Flash", V3 and V3R on "Hydrogen", so part of the V2 → V3
+  change may come from the model.

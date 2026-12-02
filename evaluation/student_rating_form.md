@@ -1,5 +1,7 @@
 # Student rating form (make this a Google Form)
 
+**Status (3 Dec 2026):** prepared, not run. No ratings were collected.
+
 **Title:** Hindi CS explanations: quick feedback (2 minutes, anonymous)
 
 **Intro text:** We are a student team testing Hindi explanations of CS concepts. Please read each explanation and rate it.

@@ -1,4 +1,4 @@
-# Matrabhāsha: prompt and solution design (M2 component 1, 2 marks)
+# Matrabhāsha: prompt and solution design
 
 ## 1. What the system does
 **Input:** an introductory CS concept + a level: Beginner (no programming background) or Intermediate (knows programming
@@ -42,13 +42,13 @@ Each version keeps everything from the one before and adds only what the previou
 flowchart LR
     V0[v0 baseline<br/>one line] -->|M1 problems| V1[v1 short<br/>+ teacher role,<br/>learner level]
     V1 -->|v1 error analysis| V2[v2 guided<br/>+ natural Hindi, keep English terms,<br/>level definitions]
-    V2 -->|v2 error analysis| V3[v3 final<br/>+ level limits, term gloss, 5-section format,<br/>accuracy/refusal rules, analogy guidance,<br/>few-shot example]
-    V3 -.-> R[Reviewer prompt<br/>used with v3; pilot-tested on V2 T01]
+    V2 -->|v2 error analysis| V3[v3 final<br/>+ level limits and word budgets, term gloss, 5-section format,<br/>accuracy and edge-case rules, one code block,<br/>two few-shot examples]
+    V3 --> R[Reviewer prompt v2<br/>verdict shown with the answer;<br/>pilot-tested on V2 T01]
 ```
 
 The arrows are the evidence steps: a version is only adopted after the previous one has been run, scored and its failures
-logged in `evaluation/error_analysis.md`. The v2 and v3 contents above are the planned additions and get edited to match what
-the team actually finds.
+logged in `evaluation/error_analysis.md`. v2 was adopted after the v1 runs and v3 (28 Nov 2026) after the v2
+error analysis.
 
 ## 5. Evaluation flow
 ```mermaid
@@ -58,17 +58,16 @@ flowchart LR
     V1 --> EA1[Score + error analysis] --> V2[V2 guided prompt]
     V2 --> EA2[Score + error analysis] --> V3[V3 + reviewer verdict V3R in M3,<br/>same 20 cases + 6 edge cases]
     V2 -.-> RP[Reviewer pilot<br/>1 case: T01]
-    V0 & V1 & V2 --> S1[Team rubric<br/>2 scorers, 7 criteria]
-    V0 & V1 & V2 --> S2[Blind student ratings]
+    V3 --> V3R[Reviewer on each V3 answer<br/>20 reviews]
 ```
 
 ## 6. Interface
-No-code prototype: **Gemini Gems** in the Gemini app, Everyday help (4 Hydrogen) model (logged as Gemini Flash in the Milestone 2 runs; "Flash" was the Gemini app's earlier label for its fast model; the app's model picker now calls it "Everyday help (4 Hydrogen)".), one per adopted version (**Matrabhāsha v1**, **Matrabhāsha v2**), each holding that version's instructions exactly as in `prompts/`. Screenshots: `screenshots/gem_v1_*.png`, `screenshots/gem_v2_*.png`.
-The student just types `Concept: Stack | Level: Beginner`. The reviewer is a separate prompt run after the explainer's answer (pilot run on V2 T01: `outputs/reviews/T01.md`).
+No-code prototype in the Gemini app. Milestone 2: Gemini Gems "Matrabhāsha v1" and "Matrabhāsha v2" (runs logged as Gemini Flash). Milestone 3: two Gemini skills (Google's replacement for Gems), "matrabhāsha-v3" (P1 explainer) and "matrabhāsha-reviewer" (P2 reviewer); the model picker showed "Hydrogen" for all V3 and V3R runs.
+The student just types `Concept: Stack | Level: Beginner`. The reviewer is a separate prompt run after the explainer's answer (pilot run on V2 T01: `outputs/reviews/v2/T01.md`).
 See `build/build_guide.md`.
 
 ## 7. Responsible-AI design choices
-- No personal data: inputs are only concept names. Student ratings are anonymous.
+- No personal data: inputs are only concept names.
 - Hallucination: accuracy rules in the prompt + reviewer prompt. During testing, team members checked outputs for technical accuracy.
 - Bias/inclusion: analogies from everyday Indian life, not region- or religion-specific; reviewers watch for this.
 - Copyright: outputs are generated; the team's few-shot examples are original. No textbook text is pasted in.
