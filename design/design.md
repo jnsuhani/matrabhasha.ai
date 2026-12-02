@@ -4,7 +4,7 @@
 **Input:** an introductory CS concept + a level: Beginner (no programming background) or Intermediate (knows programming
 basics, wants technical depth). Levels are about what the learner knows, not their year or degree.
 **Output:** a natural-Hindi explanation in 5 fixed sections (explanation, analogy, key terms, misconception, practice),
-checked by a second reviewer prompt before it is shown to the student.
+checked by a second reviewer prompt, whose PASS/REVISE verdict is shown to the student next to the explanation.
 
 ## 2. Task decomposition
 The one big task ("explain this in Hindi") is split into smaller prompt tasks. The explainer prompt grows in versions
@@ -17,12 +17,12 @@ The one big task ("explain this in Hindi") is split into smaller prompt tasks. T
 | 3. Handle technical terms | Explainer prompt (v2 keep English, v3 gloss) | Constraint: English term + Hindi gloss |
 | 4. Keep format fixed | Explainer prompt (v3 format + example) | Structured output, few-shot example |
 | 5. Check accuracy, terms, tone, level, format | Reviewer prompt (separate chat) | Prompt chaining, LLM-as-judge, JSON output |
-| 6. Fix flagged problems | Explainer prompt (revision message) | Self-refinement from feedback |
+| 6. Show the explanation with the verdict and quoted errors | Student sees both outputs | Transparency: the verdict travels with the answer |
 
 During testing, team members checked outputs for technical accuracy.
 
 ## 3. Workflow diagram
-Image version: `workflow.png` (ready for slides/report) and `workflow.svg` (editable). It shows the full planned workflow; the input check, 5-section format and reviewer loop arrive with v3 (the reviewer was pilot-tested once on a V2 answer in M2), so v1 is just "input → explainer → answer".
+Image version: `workflow.png` (ready for slides/report) and `workflow.svg` (editable). It shows the full planned workflow; the input check, 5-section format and reviewer step arrive with v3 (the reviewer was pilot-tested once on a V2 answer in M2), so v1 is just "input → explainer → answer".
 
 ```mermaid
 flowchart TD
@@ -32,10 +32,7 @@ flowchart TD
     V -- Yes --> E[Explainer prompt<br/>latest version v1 / v2 / v3]
     E --> O[Draft answer<br/>5 sections from v3]
     O --> R[Reviewer prompt<br/>separate chat, JSON scores R1-R6]
-    R --> D{Verdict}
-    D -- REVISE --> F[Send errors back to explainer<br/>rewrite once]
-    F --> O
-    D -- PASS --> S[Final Hindi explanation<br/>to student]
+    R --> S[Hindi explanation shown to student<br/>with PASS / REVISE verdict and quoted errors]
 ```
 
 ## 4. Prompt architecture: the version ladder
@@ -59,7 +56,7 @@ flowchart LR
     T[Pilot: 10 concepts x 2 levels] --> V0[V0 baseline]
     T --> V1[V1 short prompt]
     V1 --> EA1[Score + error analysis] --> V2[V2 guided prompt]
-    V2 --> EA2[Score + error analysis] --> V3[V3 + reviewer loop V3R in M3,<br/>full 50 cases, 3 models]
+    V2 --> EA2[Score + error analysis] --> V3[V3 + reviewer verdict V3R in M3,<br/>same 20 cases + 6 edge cases]
     V2 -.-> RP[Reviewer pilot<br/>1 case: T01]
     V0 & V1 & V2 --> S1[Team rubric<br/>2 scorers, 7 criteria]
     V0 & V1 & V2 --> S2[Blind student ratings]

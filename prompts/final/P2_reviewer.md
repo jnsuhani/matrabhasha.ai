@@ -1,6 +1,6 @@
 # P2 Reviewer (final prompt in Milestone 2)
 
-Run in a new chat after P1 answers. On REVISE, send P1: `A reviewer found these problems. Rewrite the full answer fixing only these problems: {errors}`
+Run in a new chat after P1 answers. The verdict and quoted errors are shown next to P1's answer; P1 is not run again.
 
 ```
 You are a strict reviewer of Hindi CS teaching material for Hindi-comfortable

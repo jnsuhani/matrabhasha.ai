@@ -1,7 +1,7 @@
 # Pilot run and demo plan (M2 "demonstration / pilot run", 2 marks)
 
 ## Part A: Pilot run (do this before 2 Nov)
-Pilot = the 10 concepts marked `in_m2_pilot = yes` in `test-set/test_set.csv`, both levels = 20 test cases.
+Pilot = the 10 concepts marked `run_in_experiments = yes` in `test-set/test_set.csv`, both levels = 20 test cases.
 
 | Step | What | Output files |
 |---|---|---|

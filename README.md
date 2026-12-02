@@ -12,17 +12,22 @@ Prompt Engineering mini-project, B.Tech CSE 5th semester, Bennett University. Pr
 Amna Khan (S24CSEU1623), Ashima Singh (S24CSEU2720)
 
 ## Links and Milestone 2 documents
-- **Prototype (Gemini Gem "Matrabhāsha v2"):** https://gemini.google.com/gem/1TlIzbCeMuz6TW7b8cdk342ahPaoP_hRO?usp=sharing
+- **Final solution, P1 explainer (Gemini skill "matrabhāsha-v3", Milestone 3):** https://gemini.google.com/customize/skills/d/1QMOzJTtK4ytJ5ftO2KMhNjxWjbMzKR8-?usp=sharing
+- **Final solution, P2 reviewer (Gemini skill "matrabhāsha-reviewer"):** https://gemini.google.com/customize/skills/d/1aVq73BYx9yELL8bPekQ9zDKRbKnqcMCH?usp=sharing
+- **Milestone 2 prototype, v2 (now a Gemini skill):** https://gemini.google.com/customize/skills/d/1TlIzbCeMuz6TW7b8cdk342ahPaoP_hRO?usp=sharing
+- Google replaced Gems with skills in Nov 2026, so the M2 Gem link (`gemini.google.com/gem/1TlIzbCe…`) no longer opens; the same v2 prompt is available at the v2 skill link above. No link exists for v1.
 - **Reel (135 s):** https://youtu.be/7ZjnFfg_D7c
 - **Milestone 2 report:** [docs/M2_PE-B65-11_Matrabhasha.pdf](docs/M2_PE-B65-11_Matrabhasha.pdf)
 - **Supporting document (synopsis):** [docs/SyntaxAI_Synopsis.pdf](docs/SyntaxAI_Synopsis.pdf)
 - **Final prompts:** [prompts/final/](prompts/final/) · **Changes since Milestone 1:** [CHANGELOG.md](CHANGELOG.md)
 
 ## How to open and run it
-1. Open the prototype link above and sign in with any Google account.
+The final solution is two chained prompts: P1 explains, and P2 reviews P1's answer and gives a PASS or REVISE verdict that is shown next to the explanation. P1 is not run again.
+1. Open the P1 explainer skill link above and sign in with any Google account.
 2. Type, for example, `Concept: Stack | Level: Beginner` (or `Level: Intermediate`).
-3. Optional reviewer step: open a new Gemini chat, paste [prompts/final/P2_reviewer.md](prompts/final/P2_reviewer.md) with the
-   concept, level and the Gem's answer filled in. On REVISE, send the error list back to the Gem with the one-line rewrite message.
+3. Open the P2 reviewer skill in a new chat and send `CONCEPT: <concept>`, `LEVEL: <level>` and `EXPLANATION:` followed by P1's
+   full answer. It replies with JSON scores, quoted errors and PASS or REVISE.
+4. Read P1's explanation together with P2's verdict. On REVISE, the quoted errors show which parts of the explanation to read with care.
 
 ![Workflow](design/workflow.png)
 
@@ -31,14 +36,15 @@ Amna Khan (S24CSEU1623), Ashima Singh (S24CSEU2720)
 2. The **explainer prompt** answers. It is developed in versions (v0 baseline → v1 short → v2 guided → v3 final), and each
    version is adopted only after real runs of the previous one show what it gets wrong. See [prompts/README.md](prompts/README.md).
 3. With the final prompt (v3), the **reviewer prompt** ([prompts/reviewer_prompt.md](prompts/reviewer_prompt.md)) scores it and returns PASS or REVISE with quoted errors. In Milestone 2 it was pilot-tested once, on the V2 answer for T01.
-4. On REVISE the explainer rewrites once, and the student gets the final answer directly. During testing, team members checked outputs for technical accuracy.
+4. The student sees the explanation together with the reviewer's verdict and any quoted errors. There is no automatic rewrite. During testing, team members checked outputs for technical accuracy.
 
-The prototype is built as Gemini Gems in the Gemini app, Everyday help (4 Hydrogen) model: **Matrabhāsha v1** and **Matrabhāsha v2**, one per adopted prompt version (screenshots in [screenshots/](screenshots/)). Setup: [build/build_guide.md](build/build_guide.md).
+In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and **Matrabhāsha v2**. In Milestone 3 the final prompts are Gemini skills (Google's replacement for Gems): **matrabhāsha-v3** (P1) and **matrabhāsha-reviewer** (P2). Screenshots in [screenshots/](screenshots/). Setup: [build/build_guide.md](build/build_guide.md).
 
-**Model name:** all Milestone 2 runs (31 Oct to 1 Nov 2026) were logged as Gemini Flash. "Flash" was the Gemini app's earlier label for its fast model; the app's model picker now calls it "Everyday help (4 Hydrogen)".
+**Model name:** all Milestone 2 runs (V0 to V2, 31 Oct to 1 Nov 2026) were logged as Gemini Flash, the Gemini app's label at the time. In Nov 2026 the app's model picker shows "Hydrogen" (the v3 skill screenshot). Each V3 and V3R run records the model name shown in the app at run time in `evaluation/experiment_log.csv`, so V2 vs V3 differences may partly come from the model change.
 
 ## Reproduce the evaluation
 - Test set: [test-set/test_set.csv](test-set/test_set.csv) (25 concepts × 2 levels) and [test-set/edge_cases.csv](test-set/edge_cases.csv).
+  We ran a fixed 20-case subset (10 concepts × 2 levels) on every version so the versions compare fairly. The other 30 are kept for future testing. They are marked `run_in_experiments = yes` in the test set.
 - Conditions: V0 baseline, V1, V2 (plus one reviewer pilot run on T01); V3 and V3R (v3 + reviewer) in Milestone 3.
 - Rubric and forms: [evaluation/](evaluation/). Raw model outputs go in [outputs/](outputs/), copied exactly.
 - Pilot and demo steps: [build/demo_plan.md](build/demo_plan.md).
@@ -62,7 +68,7 @@ Milestone 1 submitted. Milestone 2 (submitted 22 Nov 2026): v0, v1 and v2 run on
 to E06 on v1 and v2 (12 runs), plus one reviewer run on T01: 73 runs in
 [evaluation/experiment_log.csv](evaluation/experiment_log.csv), error analysis in
 [evaluation/error_analysis.md](evaluation/error_analysis.md). v2 passed 11 of 26 test inputs. Team rubric scores and student
-ratings are planned for Milestone 3 (due 1 Dec 2026), with v3, the reviewer loop and the full 50 cases on three models.
+ratings are planned for Milestone 3 (due 1 Dec 2026), with v3 and the reviewer on the same 20 cases and 6 edge cases.
 All results in this repository come from the team's own runs.
 
 ## References

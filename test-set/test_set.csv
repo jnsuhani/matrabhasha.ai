@@ -1,4 +1,4 @@
-test_id,area,concept,level,must_include_key_points,target_misconception,in_m2_pilot
+test_id,area,concept,level,must_include_key_points,target_misconception,run_in_experiments
 T01,Programming,For loop,Beginner,"initialisation, condition, update; repeats a block a fixed number of times",Thinking the condition is checked only once,yes
 T02,Programming,For loop,Intermediate,"initialisation, condition, update; repeats a block a fixed number of times",Thinking the condition is checked only once,yes
 T03,Programming,While loop,Beginner,condition checked before each repeat; can run zero times; needs update to stop,Confusing while with do-while (runs at least once),no
