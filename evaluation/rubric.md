@@ -11,10 +11,10 @@ Fix this rubric **before** you look at results (the guidelines ask for criteria 
 | Reviewer pilot | v2 + reviewer, 1 case only | Reviewer run once on V2 T01 to test it (`outputs/reviews/v2/T01.md`); not scored as a condition | M2 (1 case) |
 | V3, V3R | v3 final prompt (+ reviewer verdict shown with the answer; no rewrite) | `prompts/v3_explainer_prompt.md`, adopted after V2 error analysis | M3 |
 
-Each new version is run only after the previous one has been scored and its failures logged (see `prompts/README.md`).
+Each new version is run only after the previous one has been run and its failures logged (see `prompts/README.md`).
 
 ## Part 1: Team scoring (every output, by team members independently)
-M2: 2 team members. M3 (V0 vs V3, 10 inputs): 2 scorers, Amna and Khushi (see `scoring_guide.md`; scored on A, D, F only).
+M2: not done (no rubric scores in M2; versions were compared through the error analysis). M3 (V0 vs V3, 10 inputs): 2 scorers, Amna and Khushi (see `scoring_guide.md`; scored on A, D, F only).
 
 Score 1–5. Use the anchors so two people give similar scores.
 
@@ -42,6 +42,8 @@ Ask **5–10 Hindi-speaking classmates** (anonymous) to rate a sample of outputs
 Make it a **blind** test: show outputs labelled only "Version 1 / 2 / 3", in random order, without saying which is your prompt.
 
 ## Part 3: Numbers to report
+Done in M3 for V0 vs V3 on criteria A, D and F: `results.md`. The V0 → V1 → V2 averages below were not scored.
+
 - Average score per criterion for each condition (a table and a bar chart), so you can show the change from V0 → V1 → V2.
 - % of outputs with hallucination flag, per condition.
 - M3: % of V3 outputs the reviewer marked REVISE, and how well its quoted errors match the problems found by hand (V3R). In M2, report only the single T01 pilot run.

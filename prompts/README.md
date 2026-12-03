@@ -25,7 +25,7 @@ doesn't tell you what they know. Mention this change in the report.
 
 ## The rule: don't skip the evidence step
 1. Run version N on the pilot cases and save every output.
-2. Score them and write down the failures in `evaluation/error_analysis.md` (test id + what went wrong).
+2. Check them and write down the failures in `evaluation/error_analysis.md` (test id + what went wrong).
 3. Only then make version N+1. Every change must point to a logged failure. **Edit the v2/v3 drafts to match what you found**:
    drop additions you didn't need, add fixes for problems the drafts don't cover.
 4. If version N had no real problem in some area, say so honestly. That's a valid finding too.

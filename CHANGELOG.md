@@ -1,6 +1,8 @@
 # Changelog (since Milestone 1)
 
 ## 2026-12-03
+- V0 vs V3 scoring on 10 inputs (T01, T07, T08, T13, T14, T22, T38, T42, T46, T50; hard: T08, T14, T42) by Amna and Khushi on Technical accuracy, Level fit and Completeness: `evaluation/team_scoring_sheet.csv` (40 rows), `evaluation/scoring_guide.md`, results in `evaluation/results.md` (V0 9.35/15, V3 13.95/15).
+- Status lines in the README, error analysis, rubric and design updated now that scores exist.
 - Final prompts in `prompts/final/` are now the Milestone 3 ones: P1 = v3 explainer, P2 = reviewer v2, exactly as in the two Gemini skills; `prompts/reviewer_prompt.md` matches the reviewer skill word for word.
 - V3R reviews for all 20 pilot cases in `outputs/reviews/v3/`; the M2 reviewer pilot moved to `outputs/reviews/v2/T01.md`.
 - V3 section of `evaluation/error_analysis.md`; stale Gem, draft and cross-model mentions updated in the README, prompts README, build guide, demo plan, design and synopsis source.

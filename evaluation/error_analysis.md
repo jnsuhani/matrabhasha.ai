@@ -1,10 +1,10 @@
 # Error analysis
 
-Fill one section per prompt version, from **real scored outputs only**. The next version must be built from this list.
+Fill one section per prompt version, from **real outputs only**. The next version must be built from this list.
 
 **Status (1 Nov 2026):** all 60 pilot runs are in (V0, V1 and V2 × 20 cases, by Suhani, Khushi, Amna and Ashima), plus the 6 edge cases on V1 and V2. Everything below is a reading of the output files, with failures quoted from them. Team rubric scores are **not done yet**, so there are no scores here. The reviewer moves to the final prompt (V3R, M3); in M2 it was pilot-tested once, on V2 T01 (see the reviewer pilot note below).
 
-**Status (3 Dec 2026, M3):** v3 was adopted on 28 Nov 2026 and run on the same 20 pilot cases and the 6 edge cases (26 V3 runs); each of the 20 V3 answers was checked once by the reviewer (20 V3R reviews). See "v3 failures (M3)" at the end. Rubric scores are still not done.
+**Status (3 Dec 2026, M3):** v3 was adopted on 28 Nov 2026 and run on the same 20 pilot cases and the 6 edge cases (26 V3 runs); each of the 20 V3 answers was checked once by the reviewer (20 V3R reviews). See "v3 failures (M3)" at the end. Rubric scores (V0 vs V3 on 10 inputs, scored by Amna and Khushi) are in `evaluation/results.md`.
 
 **Model name:** "Gemini Flash" below is the label at run time. "Flash" was the Gemini app's earlier label for its fast model; the app's model picker now calls it "Everyday help (4 Hydrogen)".
 
@@ -309,14 +309,14 @@ Output: `outputs/reviews/v2/T01.md`. Log row: `V2R-T01`. The reviewer is meant f
 
 The one revision (new chat, v2 Gem) removed the code and added an analogy limit ("हम इंसान दौड़ते हुए थक जाते हैं…"), 3 key terms, a misconception and 2 practice questions. It still has no separate explanation heading, and its misconception ("लूप हमेशा हमेशा के लिए चलता रहता है") is not the test-set one (condition checked only once). The reviewer also missed things we found by hand: the clumsy ordinals "2रा, 3रा" (it gave R3 Naturalness 5) and the missing target misconception.
 
-**What this supports:** the reviewer catches format, level and analogy problems reliably, which are exactly the rules being moved into v3. It is weaker on naturalness and on which misconception is addressed, so v3 must cover these in its own rules. During testing, team members checked outputs for technical accuracy. Full V3R runs on the final prompt are planned for M3.
+**What this supports:** the reviewer catches format, level and analogy problems reliably, which are exactly the rules being moved into v3. It is weaker on naturalness and on which misconception is addressed, so v3 must cover these in its own rules. During testing, team members checked outputs for technical accuracy. Full V3R runs on the final prompt were done in M3 (see "Reviewer (V3R) findings" below).
 
 ## v3 failures (M3)
 
 From the 26 V3 runs (20 pilot cases + E01–E06, Gemini skill "matrabhāsha-v3", model "Hydrogen", 28–29 Nov 2026) and the
 20 V3R reviews (skill "matrabhāsha-reviewer", 28 Nov–3 Dec 2026). Every point below is in the observation column of
 `evaluation/experiment_log.csv` and can be checked in `outputs/v3/` and `outputs/reviews/v3/`. Word counts are whitespace
-words of the answer, headings included. No rubric scores yet.
+words of the answer, headings included. Rubric scores for V0 vs V3 are in `evaluation/results.md`.
 
 ### What v3 fixed (compared with the V2 failures above)
 - **Structure:** all 20 pilot answers have the 5 headings in order, 3–5 key terms, a misconception with its correction and

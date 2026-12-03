@@ -37,5 +37,5 @@ These are things to **check** in your v2 outputs, not results. Log only what you
 Whatever you find here decides what goes into v3.
 
 A team member tried this exact text (as the earlier v1) on **Variable, Beginner** on 21 Oct 2026. The answer was good, but it had
-no misconception and no practice questions, used code for a beginner and mixed numeral styles. Variable is a few-shot concept,
-not a test case, so this is a hint of what to check, not evidence. Log only what you see on the pilot test cases.
+no misconception and no practice questions, used code for a beginner and mixed numeral styles. Variable is not a test case,
+so this is a hint of what to check, not evidence. Log only what you see on the pilot test cases.

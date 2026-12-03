@@ -22,14 +22,14 @@ The one big task ("explain this in Hindi") is split into smaller prompt tasks. T
 During testing, team members checked outputs for technical accuracy.
 
 ## 3. Workflow diagram
-Image version: `workflow.png` (ready for slides/report) and `workflow.svg` (editable). It shows the full planned workflow; the input check, 5-section format and reviewer step arrive with v3 (the reviewer was pilot-tested once on a V2 answer in M2), so v1 is just "input → explainer → answer".
+Image version: `workflow.png` (ready for slides/report) and `workflow.svg` (editable). It shows the final workflow (v3 skill + reviewer skill). The input check, 5-section format and reviewer step arrive with v3 (the reviewer was pilot-tested once on a V2 answer in M2); v1 and v2 were just "input → explainer → answer".
 
 ```mermaid
 flowchart TD
     U[Student types: Concept + Level] --> V{Valid CS concept<br/>and level?}
     V -- No --> Q[Ask to clarify, in Hindi]
     Q --> U
-    V -- Yes --> E[Explainer prompt<br/>latest version v1 / v2 / v3]
+    V -- Yes --> E[Explainer prompt<br/>v3 skill, final]
     E --> O[Draft answer<br/>5 sections from v3]
     O --> R[Reviewer prompt<br/>separate chat, JSON scores R1-R6]
     R --> S[Hindi explanation shown to student<br/>with PASS / REVISE verdict and quoted errors]
@@ -55,11 +55,14 @@ error analysis.
 flowchart LR
     T[Pilot: 10 concepts x 2 levels] --> V0[V0 baseline]
     T --> V1[V1 short prompt]
-    V1 --> EA1[Score + error analysis] --> V2[V2 guided prompt]
-    V2 --> EA2[Score + error analysis] --> V3[V3 + reviewer verdict V3R in M3,<br/>same 20 cases + 6 edge cases]
+    V1 --> EA1[Error analysis] --> V2[V2 guided prompt]
+    V2 --> EA2[Error analysis] --> V3[V3 + reviewer verdict V3R in M3,<br/>same 20 cases + 6 edge cases]
     V2 -.-> RP[Reviewer pilot<br/>1 case: T01]
     V3 --> V3R[Reviewer on each V3 answer<br/>20 reviews]
+    V0 --> SC[Rubric scores V0 vs V3<br/>10 inputs, 2 scorers, 3 criteria]
+    V3 --> SC
 ```
+Scores: `evaluation/results.md`.
 
 ## 6. Interface
 No-code prototype in the Gemini app. Milestone 2: Gemini Gems "Matrabhāsha v1" and "Matrabhāsha v2" (runs logged as Gemini Flash). Milestone 3: two Gemini skills (Google's replacement for Gems), "matrabhāsha-v3" (P1 explainer) and "matrabhāsha-reviewer" (P2 reviewer); the model picker showed "Hydrogen" for all V3 and V3R runs.
@@ -69,7 +72,7 @@ See `build/build_guide.md`.
 ## 7. Responsible-AI design choices
 - No personal data: inputs are only concept names.
 - Hallucination: accuracy rules in the prompt + reviewer prompt. During testing, team members checked outputs for technical accuracy.
-- Bias/inclusion: analogies from everyday Indian life, not region- or religion-specific; reviewers watch for this.
+- Bias/inclusion: analogies from everyday Indian life, not region- or religion-specific.
 - Copyright: outputs are generated; the team's few-shot examples are original. No textbook text is pasted in.
 
 ## How to view the mermaid diagrams

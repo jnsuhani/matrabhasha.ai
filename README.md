@@ -11,7 +11,7 @@ Prompt Engineering mini-project, B.Tech CSE 5th semester, Bennett University. Pr
 **Team SyntaxAI (PE-B65-11), batch B65-80, faculty Sonal Kukreja:** Suhani Jain (S24CSEU2709, leader), Khushi Upadhyay (S24CSEU1642),
 Amna Khan (S24CSEU1623), Ashima Singh (S24CSEU2720)
 
-## Links and Milestone 2 documents
+## Links and documents
 - **Final solution, P1 explainer (Gemini skill "matrabhāsha-v3", Milestone 3):** https://gemini.google.com/customize/skills/d/1QMOzJTtK4ytJ5ftO2KMhNjxWjbMzKR8-?usp=sharing
 - **Final solution, P2 reviewer (Gemini skill "matrabhāsha-reviewer"):** https://gemini.google.com/customize/skills/d/1aVq73BYx9yELL8bPekQ9zDKRbKnqcMCH?usp=sharing
 - **Milestone 2 prototype, v2 (now a Gemini skill):** https://gemini.google.com/customize/skills/d/1TlIzbCeMuz6TW7b8cdk342ahPaoP_hRO?usp=sharing
@@ -46,7 +46,7 @@ In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and *
 - Test set: [test-set/test_set.csv](test-set/test_set.csv) (25 concepts × 2 levels) and [test-set/edge_cases.csv](test-set/edge_cases.csv).
   We ran a fixed 20-case subset (10 concepts × 2 levels) on every version so the versions compare fairly. The other 30 are kept for future testing. They are marked `run_in_experiments = yes` in the test set.
 - Conditions: V0 baseline, V1, V2 (plus one reviewer pilot run on T01); V3 and V3R (v3 + reviewer) in Milestone 3.
-- Rubric and forms: [evaluation/](evaluation/). Raw model outputs go in [outputs/](outputs/), copied exactly.
+- Rubric and scores: [evaluation/](evaluation/); V0 vs V3 scores in [evaluation/results.md](evaluation/results.md). Raw model outputs go in [outputs/](outputs/), copied exactly.
 - Pilot and demo steps: [build/demo_plan.md](build/demo_plan.md).
 
 ## Repository layout
@@ -55,7 +55,7 @@ In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and *
 | `prompts/` | Prompt versions v0–v2 (run in M2), v3 final (M3), reviewer prompt, few-shot examples; `final/` = the two final prompts as in the skills |
 | `test-set/` | Test inputs: 50 test cases and 6 edge cases (saved outputs are in `outputs/`) |
 | `outputs/` | Raw model outputs and reviewer JSON |
-| `evaluation/` | Rubric, scoring sheets, experiment log, student rating form |
+| `evaluation/` | Rubric, scoring guide and sheet, V0 vs V3 results, experiment log, error analysis, student rating form (not run) |
 | `design/` | Design description and diagrams |
 | `build/` | Prototype build guide and demo plan |
 | `docs/` | Milestone 2 report and synopsis (PDF and source) |
@@ -70,7 +70,8 @@ to E06 on v1 and v2 (12 runs), plus one reviewer run on T01: 73 runs in
 [evaluation/error_analysis.md](evaluation/error_analysis.md). v2 passed 11 of 26 test inputs.
 Milestone 3: v3 (the final prompt, a Gemini skill) run on the same 20 pilot cases and the 6 edge cases (26 runs, `outputs/v3/`),
 and each of the 20 V3 answers checked once by the reviewer skill (V3R, `outputs/reviews/v3/`), all logged in the experiment log.
-Team rubric scores are not done yet. Student ratings were not collected.
+V0 (baseline) vs V3 (final) was scored on 10 of these inputs (3 of them hard) by Amna and Khushi on 3 criteria: average 9.35/15 for V0
+and 13.95/15 for V3 ([evaluation/results.md](evaluation/results.md)). Student ratings were not collected.
 All results in this repository come from the team's own runs.
 
 ## References

@@ -22,5 +22,5 @@ These are things to **check** in your v1 outputs, not results. Log only what you
 - Are the analogy, key terms, misconception and practice questions there (the 5 parts promised in Milestone 1)?
 - Any factual errors? Any off-topic input it answers anyway (edge cases)?
 
-Whatever you find here decides what goes into v2. Run it on the pilot test cases only. **Variable** is a few-shot example
-concept (see `few_shot_examples.md`), not a test case, so a run on Variable is a quick try-out, not evidence.
+Whatever you find here decides what goes into v2. Run it on the pilot test cases only. **Variable** is not a test case,
+so a run on Variable is a quick try-out, not evidence.
