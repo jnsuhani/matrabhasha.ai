@@ -1,41 +1,41 @@
 output_id,test_id,concept,level,condition,model,scorer,output_file,A_accuracy,D_level_fit,F_completeness,hallucination_Y_N,notes
-V0-T01,T01,For loop,Beginner,V0,Gemini Flash,Amna,outputs/v0/T01.md,,,,,
-V3-T01,T01,For loop,Beginner,V3,Hydrogen,Amna,outputs/v3/T01.md,,,,,
-V0-T07,T07,Recursion,Beginner,V0,Gemini Flash,Amna,outputs/v0/T07.md,,,,,
-V3-T07,T07,Recursion,Beginner,V3,Hydrogen,Amna,outputs/v3/T07.md,,,,,
-V0-T08,T08,Recursion,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T08.md,,,,,
-V3-T08,T08,Recursion,Intermediate,V3,Hydrogen,Amna,outputs/v3/T08.md,,,,,
-V0-T13,T13,Pointer,Beginner,V0,Gemini Flash,Amna,outputs/v0/T13.md,,,,,
-V3-T13,T13,Pointer,Beginner,V3,Hydrogen,Amna,outputs/v3/T13.md,,,,,
-V0-T14,T14,Pointer,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T14.md,,,,,
-V3-T14,T14,Pointer,Intermediate,V3,Hydrogen,Amna,outputs/v3/T14.md,,,,,
-V0-T22,T22,Stack,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T22.md,,,,,
-V3-T22,T22,Stack,Intermediate,V3,Hydrogen,Amna,outputs/v3/T22.md,,,,,
-V0-T38,T38,Process vs program,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T38.md,,,,,
-V3-T38,T38,Process vs program,Intermediate,V3,Hydrogen,Amna,outputs/v3/T38.md,,,,,
-V0-T42,T42,Deadlock,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T42.md,,,,,
-V3-T42,T42,Deadlock,Intermediate,V3,Hydrogen,Amna,outputs/v3/T42.md,,,,,
-V0-T46,T46,Primary key,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T46.md,,,,,
-V3-T46,T46,Primary key,Intermediate,V3,Hydrogen,Amna,outputs/v3/T46.md,,,,,
-V0-T50,T50,Normalization,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T50.md,,,,,
-V3-T50,T50,Normalization,Intermediate,V3,Hydrogen,Amna,outputs/v3/T50.md,,,,,
-V0-T01,T01,For loop,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T01.md,,,,,
-V3-T01,T01,For loop,Beginner,V3,Hydrogen,Khushi,outputs/v3/T01.md,,,,,
-V0-T07,T07,Recursion,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T07.md,,,,,
-V3-T07,T07,Recursion,Beginner,V3,Hydrogen,Khushi,outputs/v3/T07.md,,,,,
-V0-T08,T08,Recursion,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T08.md,,,,,
-V3-T08,T08,Recursion,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T08.md,,,,,
-V0-T13,T13,Pointer,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T13.md,,,,,
-V3-T13,T13,Pointer,Beginner,V3,Hydrogen,Khushi,outputs/v3/T13.md,,,,,
-V0-T14,T14,Pointer,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T14.md,,,,,
-V3-T14,T14,Pointer,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T14.md,,,,,
-V0-T22,T22,Stack,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T22.md,,,,,
-V3-T22,T22,Stack,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T22.md,,,,,
-V0-T38,T38,Process vs program,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T38.md,,,,,
-V3-T38,T38,Process vs program,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T38.md,,,,,
-V0-T42,T42,Deadlock,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T42.md,,,,,
-V3-T42,T42,Deadlock,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T42.md,,,,,
-V0-T46,T46,Primary key,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T46.md,,,,,
-V3-T46,T46,Primary key,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T46.md,,,,,
-V0-T50,T50,Normalization,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T50.md,,,,,
-V3-T50,T50,Normalization,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T50.md,,,,,
+V0-T01,T01,For loop,Beginner,V0,Gemini Flash,Amna,outputs/v0/T01.md,4,3,3,N,"Correct explanation, but misses target misconception; includes code despite Beginner level. [Level fit differed by 2 (Amna 3, Khushi 1); not agreed, averaged to 2 in results.]"
+V3-T01,T01,For loop,Beginner,V3,Hydrogen,Amna,outputs/v3/T01.md,5,5,5,N,Clear beginner explanation; all key points and five sections covered.
+V0-T07,T07,Recursion,Beginner,V0,Gemini Flash,Amna,outputs/v0/T07.md,4,2,4,N,"Covers recursion basics, but misses target misconception; too advanced for Beginner. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T07,T07,Recursion,Beginner,V3,Hydrogen,Amna,outputs/v3/T07.md,5,5,5,N,"Explains recursion and base case accurately; well suited to beginners. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T08,T08,Recursion,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T08.md,4,4,3,Y,"Good recursion coverage; tail-recursion optimization claim is overgeneralized. [Level fit differed by 2 (Amna 4, Khushi 2); not agreed, averaged to 3 in results.]"
+V3-T08,T08,Recursion,Intermediate,V3,Hydrogen,Amna,outputs/v3/T08.md,5,4,5,N,"Accurate explanation with code and complexity; exceeds word limit. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T13,T13,Pointer,Beginner,V0,Gemini Flash,Amna,outputs/v0/T13.md,4,2,3,N,"Correct pointer basics, but misses target misconception; too advanced for Beginner. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T13,T13,Pointer,Beginner,V3,Hydrogen,Amna,outputs/v3/T13.md,3,5,5,N,"Correct pointer basics, but misses & and * operators."
+V0-T14,T14,Pointer,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T14.md,4,4,3,Y,"Good pointer coverage, but incorrectly claims these data structures are impossible without pointers. [Level fit differed by 2 (Amna 4, Khushi 2); not agreed, averaged to 3 in results.]"
+V3-T14,T14,Pointer,Intermediate,V3,Hydrogen,Amna,outputs/v3/T14.md,5,5,5,N,Covers pointer concepts accurately with a relevant code example.
+V0-T22,T22,Stack,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T22.md,4,4,3,N,Good stack explanation; stack-to-queue comparison may cause confusion.
+V3-T22,T22,Stack,Intermediate,V3,Hydrogen,Amna,outputs/v3/T22.md,5,5,5,N,"Correctly covers LIFO, stack operations, overflow and underflow. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T38,T38,Process vs program,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T38.md,4,3,3,Y,"Correct basic distinction, but oversimplifies process memory and lacks Intermediate depth."
+V3-T38,T38,Process vs program,Intermediate,V3,Hydrogen,Amna,outputs/v3/T38.md,4,4,5,Y,"Good process-program distinction, but contains technical overgeneralizations."
+V0-T42,T42,Deadlock,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T42.md,3,4,3,Y,"Explains deadlock conditions, but misses target misconception and overstates system freezing."
+V3-T42,T42,Deadlock,Intermediate,V3,Hydrogen,Amna,outputs/v3/T42.md,4,4,5,Y,Covers four deadlock conditions; code does not guarantee deadlock.
+V0-T46,T46,Primary key,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T46.md,4,4,3,N,"Correct primary-key rules; foreign-key relationship is loosely explained. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T46,T46,Primary key,Intermediate,V3,Hydrogen,Amna,outputs/v3/T46.md,5,5,5,N,"Accurate primary-key rules, composite keys and SQL example."
+V0-T50,T50,Normalization,Intermediate,V0,Gemini Flash,Amna,outputs/v0/T50.md,3,3,2,Y,"Covers normal forms, but misses target misconception; suggested table split is incomplete."
+V3-T50,T50,Normalization,Intermediate,V3,Hydrogen,Amna,outputs/v3/T50.md,4,5,5,Y,"Explains normal forms well, but overstates storage and safety benefits."
+V0-T01,T01,For loop,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T01.md,5,1,3,N,"Correct basics, but includes code and exceeds Beginner word limit. [Level fit differed by 2 (Amna 3, Khushi 1); not agreed, averaged to 2 in results.]"
+V3-T01,T01,For loop,Beginner,V3,Hydrogen,Khushi,outputs/v3/T01.md,5,4,5,N,All key points and five sections covered; slightly lengthy.
+V0-T07,T07,Recursion,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T07.md,4,1,3,Y,"Includes code and overstates memory exhaustion. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T07,T07,Recursion,Beginner,V3,Hydrogen,Khushi,outputs/v3/T07.md,4,4,5,Y,"Good explanation but overstates memory exhaustion. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T08,T08,Recursion,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T08.md,3,2,2,Y,"Incorrect tail-call optimization claim; excessive length and missing sections. [Level fit differed by 2 (Amna 4, Khushi 2); not agreed, averaged to 3 in results.]"
+V3-T08,T08,Recursion,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T08.md,4,4,5,Y,"Covers call stack and complexity; lengthy with a technical overgeneralization. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T13,T13,Pointer,Beginner,V0,Gemini Flash,Khushi,outputs/v0/T13.md,4,1,3,Y,"Includes code and conflates passing addresses with call by reference. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T13,T13,Pointer,Beginner,V3,Hydrogen,Khushi,outputs/v3/T13.md,3,5,5,N,Correct pointer basics but misses & and * operators.
+V0-T14,T14,Pointer,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T14.md,3,2,2,Y,"Incorrect generalization about array addresses; missing sections. [Level fit differed by 2 (Amna 4, Khushi 2); not agreed, averaged to 3 in results.]"
+V3-T14,T14,Pointer,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T14.md,5,5,5,N,Accurate pointer explanation with relevant code and all five sections.
+V0-T22,T22,Stack,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T22.md,3,3,3,N,"Correct stack basics, but misses underflow."
+V3-T22,T22,Stack,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T22.md,4,5,5,Y,"Covers required concepts, but Python list push is amortized O(1). [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V0-T38,T38,Process vs program,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T38.md,4,3,3,Y,Correct basic distinction but overgeneralizes program-process relationship.
+V3-T38,T38,Process vs program,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T38.md,4,5,5,Y,Clear distinction but overgeneralizes CPU usage.
+V0-T42,T42,Deadlock,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T42.md,3,3,3,Y,Incorrectly claims that the entire system freezes.
+V3-T42,T42,Deadlock,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T42.md,4,4,5,Y,"Covers four conditions, but code does not guarantee deadlock."
+V0-T46,T46,Primary key,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T46.md,4,4,3,Y,"Overstates duplicate-data prevention. [Hallucination flag split (Amna N, Khushi Y); counted as Y in results.]"
+V3-T46,T46,Primary key,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T46.md,5,5,5,N,Accurate primary key rules with SQL example and all five sections.
+V0-T50,T50,Normalization,Intermediate,V0,Gemini Flash,Khushi,outputs/v0/T50.md,3,3,2,Y,Incomplete decomposition example; missing code and practice.
+V3-T50,T50,Normalization,Intermediate,V3,Hydrogen,Khushi,outputs/v3/T50.md,4,4,5,Y,Explains normal forms but overstates storage and safety benefits.
