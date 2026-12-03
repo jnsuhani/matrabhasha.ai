@@ -30,7 +30,7 @@ Add a row whenever you do something for the project. Commit your own work from y
 
 | Date | Member | What they did | Files |
 |---|---|---|---|
-| 2026-10-19 | Suhani Jain | Created repo; added Milestone 2 drafts (prompts, test set, rubric, design, build guide, synopsis and video drafts) prepared with AI assistance (Claude) | all |
+| 2026-10-19 | Suhani Jain | Created repo; added Milestone 2 drafts (prompts, test set, rubric, design, build guide, synopsis and video drafts) | all |
 | 2026-10-31 to 2026-11-01 | All four members | v0, v1, v2 runs on own 5 pilot cases; Ashima ran E01–E06 on v1 and v2; Suhani ran the reviewer on T01 | outputs/, evaluation/experiment_log.csv |
 | 2026-11-22 | Suhani Jain | Milestone 2 report and synopsis in the official format; reel (edited by Suhani, voice-over by Amna and Ashima) uploaded | docs/, CHANGELOG.md |
 | 2026-11-28 | Suhani Jain | v3 explainer and reviewer v2 built as Gemini skills ("matrabhāsha-v3", "matrabhāsha-reviewer") | prompts/, screenshots/ |

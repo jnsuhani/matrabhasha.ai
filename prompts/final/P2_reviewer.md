@@ -1,6 +1,6 @@
 # P2 Reviewer (final prompt, Milestone 3 = reviewer v2)
 
-**Step 2 – Reviewer.** Checks P1's answer against rules R1–R6 and returns scores, quoted errors and a PASS or REVISE verdict, which is shown next to P1's answer. P1 is not run again.
+**Step 2 – Reviewer.** Checks P1's answer against rules R1–R6 and returns scores, quoted errors and a PASS or REVISE verdict for P1's answer. In a real app, a script would run P1 then P2 and show the answer with its verdict. Gemini skills can't be chained, so in this prototype the two steps are run by hand in two chats. P1 is not run again.
 
 Lives in the Gemini skill "matrabhāsha-reviewer": https://gemini.google.com/customize/skills/d/1aVq73BYx9yELL8bPekQ9zDKRbKnqcMCH?usp=sharing
 Run it in a new chat after P1 answers. Model: Gemini app, picker shows "Hydrogen".

@@ -31,7 +31,8 @@ Before the call: sign in to Gemini on the demo laptop, open both skills once (`m
 and try the three inputs below.
 
 1. **Problem and system (2 min):** one V0 answer from `outputs/v0/` next to the same case in `outputs/v3/`; then the flow
-   (`design/workflow.png`): student input → P1 explainer → P2 reviewer → answer shown with the verdict.
+   (`design/workflow.png`): student input → P1 explainer → P2 reviewer → answer with the verdict. Say that a real app would run P1 then P2 with a
+   script; Gemini skills can't be chained, so here the two steps are run by hand in two chats.
 2. **Live run (3 min):**
    - New chat, `@matrabhāsha-v3`, `Concept: Stack | Level: Beginner`. Point out the 5 sections, English terms with Hindi
      glosses, no code.

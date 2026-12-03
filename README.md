@@ -22,12 +22,12 @@ Amna Khan (S24CSEU1623), Ashima Singh (S24CSEU2720)
 - **Final prompts:** [prompts/final/](prompts/final/) · **Changes since Milestone 1:** [CHANGELOG.md](CHANGELOG.md)
 
 ## How to open and run it
-The final solution is two chained prompts: P1 explains, and P2 reviews P1's answer and gives a PASS or REVISE verdict that is shown next to the explanation. P1 is not run again.
+The final solution is a two-prompt pipeline: P1 explains, and P2 checks P1's answer and gives a PASS or REVISE verdict. In a real app, a script would run P1 then P2 and show the answer with its verdict. Gemini skills can't be chained, so in this prototype the two steps are run by hand in two chats. P1 is not run again.
 1. Open the P1 explainer skill link above and sign in with any Google account.
 2. Type, for example, `Concept: Stack | Level: Beginner` (or `Level: Intermediate`).
 3. Open the P2 reviewer skill in a new chat and send `CONCEPT: <concept>`, `LEVEL: <level>` and `EXPLANATION:` followed by P1's
    full answer. It replies with JSON scores, quoted errors and PASS or REVISE.
-4. Read P1's explanation together with P2's verdict. On REVISE, the quoted errors show which parts of the explanation to read with care.
+4. Read P1's explanation together with P2's verdict. On REVISE, the quoted errors show which parts of the explanation to read with care. (A small app or script that calls both prompts would do steps 3 and 4 automatically; it is not built yet.)
 
 ![Workflow](design/workflow.png)
 
@@ -36,7 +36,7 @@ The final solution is two chained prompts: P1 explains, and P2 reviews P1's answ
 2. The **explainer prompt** answers. It is developed in versions (v0 baseline → v1 short → v2 guided → v3 final), and each
    version is adopted only after real runs of the previous one show what it gets wrong. See [prompts/README.md](prompts/README.md).
 3. With the final prompt (v3), the **reviewer prompt** ([prompts/reviewer_prompt.md](prompts/reviewer_prompt.md)) scores it and returns PASS or REVISE with quoted errors. In Milestone 2 it was pilot-tested once, on the V2 answer for T01.
-4. The student sees the explanation together with the reviewer's verdict and any quoted errors. There is no automatic rewrite. During testing, team members checked outputs for technical accuracy.
+4. In a real app, a script would run P1 then P2 and show the answer with its verdict. Gemini skills can't be chained, so in this prototype the two steps are run by hand in two chats. There is no automatic rewrite. During testing, team members checked outputs for technical accuracy.
 
 In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and **Matrabhāsha v2**. In Milestone 3 the final prompts are Gemini skills (Google's replacement for Gems): **matrabhāsha-v3** (P1) and **matrabhāsha-reviewer** (P2). Screenshots in [screenshots/](screenshots/). Setup: [build/build_guide.md](build/build_guide.md).
 

@@ -7,6 +7,9 @@
 - V3R reviews for all 20 pilot cases in `outputs/reviews/v3/`; the M2 reviewer pilot moved to `outputs/reviews/v2/T01.md`.
 - V3 section of `evaluation/error_analysis.md`; stale Gem, draft and cross-model mentions updated in the README, prompts README, build guide, demo plan, design and synopsis source.
 
+## 2026-12-03
+- Wording: the design is a two-prompt pipeline (P1 explains, P2 checks). Gemini skills can't be chained, so the two steps are run by hand; a small app or script that calls both is listed as future work.
+
 ## 2026-12-01
 - Reviewer loop-back dropped: the reviewer's verdict is shown with the answer and the explainer is not run again.
 

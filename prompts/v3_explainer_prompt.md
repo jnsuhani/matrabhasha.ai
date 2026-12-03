@@ -10,7 +10,7 @@ line)**, a **term consistency and gloss rule**, **input rules for edge cases** (
 request for English, instructions that try to change the role), **a word budget for each section**, **one code block only
 (Intermediate practice asks about the section 1 snippet)**, **text only, no images** and **two team-written few-shot examples** (If-else statement, Beginner; Selection sort, Intermediate).
 
-The reviewer stays a separate prompt (`reviewer_prompt.md`). V3R = v3 answer → reviewer → verdict shown with the answer (no rewrite).
+The reviewer stays a separate prompt (`reviewer_prompt.md`). V3R = v3 answer → reviewer → verdict with the answer (no rewrite; P2 run by hand in a new chat, because Gemini skills can't be chained).
 
 Paste everything inside the box into the **Instructions** field of the v3 skill "matrabhāsha-v3". Then send only:
 `Concept: <name> | Level: Beginner` (or `Level: Intermediate`).

@@ -9,7 +9,7 @@ Fix this rubric **before** you look at results (the guidelines ask for criteria 
 | V1 | v1 short prompt | `prompts/v1_short_prompt.md` | M2 pilot |
 | V2 | v2 guided prompt | `prompts/v2_guided_prompt.md`, adopted after V1 error analysis | M2 pilot |
 | Reviewer pilot | v2 + reviewer, 1 case only | Reviewer run once on V2 T01 to test it (`outputs/reviews/v2/T01.md`); not scored as a condition | M2 (1 case) |
-| V3, V3R | v3 final prompt (+ reviewer verdict shown with the answer; no rewrite) | `prompts/v3_explainer_prompt.md`, adopted after V2 error analysis | M3 |
+| V3, V3R | v3 final prompt (+ reviewer verdict, P2 run by hand after P1; no rewrite) | `prompts/v3_explainer_prompt.md`, adopted after V2 error analysis | M3 |
 
 Each new version is run only after the previous one has been run and its failures logged (see `prompts/README.md`).
 

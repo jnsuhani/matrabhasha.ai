@@ -4,7 +4,7 @@
 **Input:** an introductory CS concept + a level: Beginner (no programming background) or Intermediate (knows programming
 basics, wants technical depth). Levels are about what the learner knows, not their year or degree.
 **Output:** a natural-Hindi explanation in 5 fixed sections (explanation, analogy, key terms, misconception, practice),
-checked by a second reviewer prompt, whose PASS/REVISE verdict is shown to the student next to the explanation.
+checked by a second reviewer prompt that gives a PASS/REVISE verdict. The design is a two-prompt pipeline: in a real app, a script would run P1 then P2 and show the answer with its verdict. Gemini skills can't be chained, so in this prototype the two steps are run by hand in two chats.
 
 ## 2. Task decomposition
 The one big task ("explain this in Hindi") is split into smaller prompt tasks. The explainer prompt grows in versions
@@ -17,7 +17,7 @@ The one big task ("explain this in Hindi") is split into smaller prompt tasks. T
 | 3. Handle technical terms | Explainer prompt (v2 keep English, v3 gloss) | Constraint: English term + Hindi gloss |
 | 4. Keep format fixed | Explainer prompt (v3 format + example) | Structured output, few-shot example |
 | 5. Check accuracy, terms, tone, level, format | Reviewer prompt (separate chat) | Prompt chaining, LLM-as-judge, JSON output |
-| 6. Show the explanation with the verdict and quoted errors | Student sees both outputs | Transparency: the verdict travels with the answer |
+| 6. Show the explanation with the verdict and quoted errors | A script in a real app; run by hand in this prototype (Gemini skills can't be chained) | Transparency: the verdict travels with the answer |
 
 During testing, team members checked outputs for technical accuracy.
 
@@ -32,7 +32,7 @@ flowchart TD
     V -- Yes --> E[Explainer prompt<br/>v3 skill, final]
     E --> O[Draft answer<br/>5 sections from v3]
     O --> R[Reviewer prompt<br/>separate chat, JSON scores R1-R6]
-    R --> S[Hindi explanation shown to student<br/>with PASS / REVISE verdict and quoted errors]
+    R --> S[Hindi explanation with PASS / REVISE verdict<br/>and quoted errors; P1 then P2 run by hand<br/>in this prototype, by a script in a real app]
 ```
 
 ## 4. Prompt architecture: the version ladder

@@ -45,7 +45,7 @@ EXPLANATION:
 ```
 
 ## What happens with the verdict
-The verdict (PASS or REVISE), the scores and the quoted errors are shown next to the explainer's answer. The explainer is not
+The verdict (PASS or REVISE), the scores and the quoted errors go with the explainer's answer. In a real app, a script would run P1 then P2 and show the answer with its verdict. Gemini skills can't be chained, so in this prototype the two steps are run by hand in two chats. The explainer is not
 run again. This "generate → review" chain (P1's output is P2's input) is the **prompt chaining** part of the design.
 
 **Important:** the reviewer is an AI and can be wrong. During testing, team members checked outputs for technical accuracy.

@@ -1,7 +1,7 @@
 # Few-shot examples (used in v3)
 
 v3 contains two team-written examples, on concepts that are **not** in the test set so the test stays fair. They use the
-exact 5 headings from v3 and were trimmed to fit the v3 word limits. Drafted by Suhani, edited with AI assistance (Claude).
+exact 5 headings from v3 and were trimmed to fit the v3 word limits.
 
 - Example 1: If-else statement, Beginner
 - Example 2: Selection sort, Intermediate

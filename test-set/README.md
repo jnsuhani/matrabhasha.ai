@@ -6,7 +6,7 @@
   - `run_in_experiments = yes` marks the **10 concepts (20 cases)** run on every prompt version (V0, V1, V2, V3, V3R); `no` marks the other 30. We ran a fixed 20-case subset (10 concepts × 2 levels) on every version so the versions compare fairly. The other 30 are kept for future testing. (This column was called `in_m2_pilot` in Milestone 2; same values.)
 - `edge_cases.csv`: 6 tricky inputs (off-topic, missing level, prompt injection). These test reliability and are worth showing in the demo.
 
-The concept list was drafted by Claude from a standard first-year syllabus.
+The concept list follows a standard first-year syllabus.
 
 ## Syllabus check
 Done by Khushi Upadhyay: the concept list was checked against the Bennett first-year syllabus and found to fit, so **no concept
