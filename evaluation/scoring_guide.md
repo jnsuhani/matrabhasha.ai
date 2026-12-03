@@ -1,6 +1,6 @@
 # Scoring guide: V0 vs V3 (Milestone 3)
 
-**Who:** Suhani (scorer 1) and Amna (scorer 2). **Sheet:** `evaluation/team_scoring_sheet.csv` (40 rows: 10 inputs × V0/V3 × 2 scorers).
+**Who:** Amna and Khushi (2 scorers). **Sheet:** `evaluation/team_scoring_sheet.csv` (40 rows: 10 inputs × V0/V3 × 2 scorers).
 
 ## The 10 inputs
 | Input | Concept | Level | Note |
@@ -33,9 +33,9 @@ Use 2 and 4 for in-between answers. Also fill `hallucination_Y_N`: Y if the answ
 1. **Score on your own.** Don't look at the other scorer's numbers until both of you are done.
 2. Fill only your own 20 rows (`scorer` = your name). Write a short reason in `notes` for any score of 1 or 2.
 3. **When you differ by 2 or more** on any criterion for the same output, talk it through, agree one score, and write
-   "agreed: X (was Suhani Y, Amna Z)" in `notes` on both rows. Count how often this happened; the report mentions it.
+   "agreed: X (was Amna Y, Khushi Z)" in `notes` on both rows. Count how often this happened; the report mentions it.
 4. Don't change any output file to make it score better.
 
 ## What goes in the report (Section 5)
-Per input: the 3 criteria, baseline (V0) total /15 and final (V3) total /15, using the average of the two scorers, and an
+Per input: the 3 criteria, baseline (V0) total /15 and final (V3) total /15, using the average of the two scorers (or the agreed score where one was recorded), and an
 Average row. Show where V3 still does badly (for example over-long Beginner answers, see `evaluation/error_analysis.md`).

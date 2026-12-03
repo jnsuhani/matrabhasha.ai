@@ -13,7 +13,9 @@ Fix this rubric **before** you look at results (the guidelines ask for criteria 
 
 Each new version is run only after the previous one has been scored and its failures logged (see `prompts/README.md`).
 
-## Part 1: Team scoring (every output, by 2 team members independently)
+## Part 1: Team scoring (every output, by team members independently)
+M2: 2 team members. M3 (V0 vs V3, 10 inputs): 2 scorers, Amna and Khushi (see `scoring_guide.md`; scored on A, D, F only).
+
 Score 1–5. Use the anchors so two people give similar scores.
 
 | # | Criterion | 1 | 3 | 5 |
@@ -28,7 +30,7 @@ Score 1–5. Use the anchors so two people give similar scores.
 
 **Hard fail flag:** mark `hallucination = Y` if the answer states anything false as fact. Report the % of outputs with this flag.
 
-**Agreement check:** if two scorers differ by 2 or more on any criterion, they discuss and record the agreed score. Report how
+**Agreement check:** if any two scorers differ by 2 or more on any criterion, they discuss and record the agreed score. Report how
 often this happened (it shows your rubric is reliable).
 
 ## Part 2: Student ratings (faculty's suggestion)
