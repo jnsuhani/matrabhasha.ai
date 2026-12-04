@@ -17,6 +17,7 @@ Amna Khan (S24CSEU1623), Ashima Singh (S24CSEU2720)
 - **Milestone 2 prototype, v2 (now a Gemini skill):** https://gemini.google.com/customize/skills/d/1TlIzbCeMuz6TW7b8cdk342ahPaoP_hRO?usp=sharing
 - Google replaced Gems with skills in Nov 2026, so the M2 Gem link (`gemini.google.com/gem/1TlIzbCe…`) no longer opens; the same v2 prompt is available at the v2 skill link above. No link exists for v1.
 - **Reel (135 s):** https://youtu.be/7ZjnFfg_D7c
+- **Milestone 3 report:** [docs/PE-B65-11_B65-80.pdf](docs/PE-B65-11_B65-80.pdf) · **Milestone 3 slides:** [docs/PE-B65-11_B65-80_slides.pdf](docs/PE-B65-11_B65-80_slides.pdf)
 - **Milestone 2 report:** [docs/M2_PE-B65-11_Matrabhasha.pdf](docs/M2_PE-B65-11_Matrabhasha.pdf)
 - **Supporting document (synopsis):** [docs/SyntaxAI_Synopsis.pdf](docs/SyntaxAI_Synopsis.pdf)
 - **Final prompts:** [prompts/final/](prompts/final/) · **Changes since Milestone 1:** [CHANGELOG.md](CHANGELOG.md)
@@ -58,7 +59,7 @@ In Milestone 2 the prototype was built as Gemini Gems, **Matrabhāsha v1** and *
 | `evaluation/` | Rubric, scoring guide and sheet, V0 vs V3 results, experiment log, error analysis, student rating form (not run) |
 | `design/` | Design description and diagrams |
 | `build/` | Prototype build guide and demo plan |
-| `docs/` | Milestone 2 report and synopsis (PDF and source) |
+| `docs/` | Milestone 3 report and slides; Milestone 2 report and synopsis (PDF and source) |
 | `screenshots/` | Gem and skill setup and demo evidence |
 
 Contribution record: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

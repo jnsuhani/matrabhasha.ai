@@ -16,14 +16,14 @@ The error analysis and the synopsis were compiled from everyone's logged runs. W
 
 ## Team roles (Milestone 3)
 All four members ran their own 5 pilot cases on v3 (V3) and put each V3 answer through the reviewer skill (V3R), with log rows.
-Contribution % (must add up to 100, for report Section 7 and the M3 form): to be agreed by all four members.
+Contribution % (agreed, adds up to 100; same as report Section 7 and the M3 form).
 
-| Member | Enrollment no. | Role | Main tasks |
+| Member | Enrollment no. | Task done | Contribution |
 |---|---|---|---|
-| Suhani Jain (leader) | S24CSEU2709 | Prompt design, prototype, repository | v3 explainer and reviewer v2; the two Gemini skills; V3 and V3R runs T01–T09; repository |
-| Khushi Upadhyay | S24CSEU1642 | Testing, scoring | V3 and V3R runs T10–T22; scorer for V0 vs V3 |
-| Amna Khan | S24CSEU1623 | Testing, scoring | V3 and V3R runs T42–T50; scorer for V0 vs V3 |
-| Ashima Singh | S24CSEU2720 | Edge cases, testing | V3 runs T29–T41 and edge cases E01–E06; V3R runs T29–T41 |
+| Suhani Jain (leader) | S24CSEU2709 | Prompt design v0–v3 and the reviewer, built the Gemini skills, repository, reel editing (M2), runs and reviews T01–T09 | 35% |
+| Khushi Upadhyay | S24CSEU1642 | Syllabus check of the test set, runs and reviews T10–T22, V0 vs V3 scoring | 21% |
+| Amna Khan | S24CSEU1623 | Runs and reviews T42–T50, V0 vs V3 scoring, reel voice-over (M2) | 22% |
+| Ashima Singh | S24CSEU2720 | Edge cases E01–E06, runs and reviews T29–T41, reel voice-over (M2) | 22% |
 
 ## Contribution log
 Add a row whenever you do something for the project. Commit your own work from your own GitHub account.
@@ -36,3 +36,4 @@ Add a row whenever you do something for the project. Commit your own work from y
 | 2026-11-28 | Suhani Jain | v3 explainer and reviewer v2 built as Gemini skills ("matrabhāsha-v3", "matrabhāsha-reviewer") | prompts/, screenshots/ |
 | 2026-11-28 to 2026-12-03 | All four members | V3 runs on own 5 pilot cases (Ashima also E01–E06) and V3R reviews of own 5 answers | outputs/v3/, outputs/reviews/v3/, evaluation/experiment_log.csv |
 | 2026-12-03 | Amna Khan, Khushi Upadhyay | Scored V0 vs V3 on 10 inputs (3 criteria) | evaluation/team_scoring_sheet.csv, evaluation/results.md |
+| 2026-12-04 | Suhani Jain | Milestone 3 report and slides | docs/ |

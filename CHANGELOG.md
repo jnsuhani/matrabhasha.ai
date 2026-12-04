@@ -1,5 +1,10 @@
 # Changelog (since Milestone 1)
 
+## 2026-12-04
+- Milestone 3 report `docs/PE-B65-11_B65-80.pdf` (6 pages, 8 sections) and slides `docs/PE-B65-11_B65-80_slides.pdf` added; linked from the README.
+- Contribution % agreed and added to `CONTRIBUTIONS.md`: Suhani 35, Khushi 21, Amna 22, Ashima 22.
+- Khushi's V3 and V3R files: review dates added; chat links marked not available (her Gemini Apps Activity was off, so the chats were not saved).
+
 ## 2026-12-03
 - V0 vs V3 scoring on 10 inputs (T01, T07, T08, T13, T14, T22, T38, T42, T46, T50; hard: T08, T14, T42) by Amna and Khushi on Technical accuracy, Level fit and Completeness: `evaluation/team_scoring_sheet.csv` (40 rows), `evaluation/scoring_guide.md`, results in `evaluation/results.md` (V0 9.35/15, V3 13.95/15).
 - Status lines in the README, error analysis, rubric and design updated now that scores exist.
